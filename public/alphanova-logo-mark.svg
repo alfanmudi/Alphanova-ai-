@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <!-- Electric blue -> Purple left beam -->
+    <linearGradient id="an-left-outer" x1="128" y1="36" x2="48" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3978F6" />
+      <stop offset="52%" stop-color="#5E6CF8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+
+    <!-- Cyan -> Emerald right beam -->
+    <linearGradient id="an-right-outer" x1="128" y1="36" x2="208" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="52%" stop-color="#19BFA5" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+
+    <!-- Top prism bridge -->
+    <linearGradient id="an-apex" x1="98" y1="40" x2="158" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3978F6" />
+      <stop offset="55%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#19BFA5" />
+    </linearGradient>
+
+    <!-- White crystalline inner facet -->
+    <linearGradient id="an-white-facet-l" x1="120" y1="68" x2="80" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#C4B5FD" />
+    </linearGradient>
+
+    <linearGradient id="an-white-facet-r" x1="136" y1="68" x2="176" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#ECFEFF" />
+      <stop offset="100%" stop-color="#A7F3D0" />
+    </linearGradient>
+
+    <!-- Orbit back & front sweep -->
+    <linearGradient id="an-orbit-back" x1="28" y1="184" x2="224" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="50%" stop-color="#3978F6" />
+      <stop offset="100%" stop-color="#22D3EE" />
+    </linearGradient>
+
+    <linearGradient id="an-orbit-front" x1="34" y1="182" x2="222" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="28%" stop-color="#3978F6" />
+      <stop offset="62%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#19BFA5" />
+    </linearGradient>
+
+    <!-- Gold radiant nova star -->
+    <linearGradient id="an-gold" x1="128" y1="92" x2="128" y2="188" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="35%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+
+    <radialGradient id="an-star-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="55%" stop-color="#FEF08A" />
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0" />
+    </radialGradient>
+
+    <filter id="an-glow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Back orbital arc (behind Alpha right leg) -->
+  <path
+    d="M170 96 C206 86 226 92 222 110 C219 124 202 140 176 155"
+    stroke="url(#an-orbit-back)"
+    stroke-width="11"
+    stroke-linecap="round"
+    opacity="0.9"
+  />
+
+  <!-- Left Alpha beam outer (electric blue -> purple) -->
+  <path d="M112 38 L128 38 L78 214 L42 214 Z" fill="url(#an-left-outer)" />
+  <!-- Left Alpha inner crystalline white facet -->
+  <path d="M128 38 L128 76 L92 214 L78 214 Z" fill="url(#an-white-facet-l)" opacity="0.92" />
+
+  <!-- Right Alpha beam outer (cyan -> emerald) -->
+  <path d="M128 38 L144 38 L214 214 L178 214 Z" fill="url(#an-right-outer)" />
+  <!-- Right Alpha inner crystalline white facet -->
+  <path d="M128 38 L128 76 L164 214 L178 214 Z" fill="url(#an-white-facet-r)" opacity="0.92" />
+
+  <!-- Top apex crown highlight -->
+  <path d="M108 38 L148 38 L128 70 Z" fill="url(#an-apex)" />
+  <path d="M128 38 L148 38 L128 70 Z" fill="#FFFFFF" opacity="0.32" />
+
+  <!-- Subtle dark negative-space wedge for crisp star framing -->
+  <path d="M128 84 L98 164 L158 164 Z" fill="none" />
+
+  <!-- Front sweeping orbital arc (left purple/blue -> emerald right) -->
+  <path
+    d="M84 128 C44 148 26 168 35 184 C46 202 98 192 162 162 C194 146 218 128 222 110"
+    stroke="url(#an-orbit-front)"
+    stroke-width="11"
+    stroke-linecap="round"
+    stroke-dasharray="235 45"
+    stroke-dashoffset="-14"
+  />
+  <!-- Crisp luminous white glint along orbital curve -->
+  <path
+    d="M52 184 C78 188 124 176 168 156"
+    stroke="#FFFFFF"
+    stroke-width="2.6"
+    stroke-linecap="round"
+    opacity="0.72"
+  />
+
+  <!-- Radiant Gold 4-Point Nova Star at center heart of Alpha -->
+  <g filter="url(#an-glow)">
+    <path
+      d="M128 88 L136.5 130.5 L178 139 L136.5 147.5 L128 190 L119.5 147.5 L78 139 L119.5 130.5 Z"
+      fill="url(#an-gold)"
+    />
+  </g>
+  <!-- Pure white inner nova core -->
+  <path
+    d="M128 110 L132.5 134.5 L156 139 L132.5 143.5 L128 168 L123.5 143.5 L100 139 L123.5 134.5 Z"
+    fill="#FFFFFF"
+  />
+  <circle cx="128" cy="139" r="14" fill="url(#an-star-core)" />
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <defs>
+    <radialGradient id="ic-bg-glow-1" cx="22%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#3978F6" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#0B1430" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="ic-bg-glow-2" cx="84%" cy="82%" r="62%">
+      <stop offset="0%" stop-color="#19BFA5" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0B1430" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ic-border" x1="0" y1="0" x2="256" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3978F6" stop-opacity="0.9" />
+      <stop offset="38%" stop-color="#8B5CF6" stop-opacity="0.7" />
+      <stop offset="72%" stop-color="#22D3EE" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#19BFA5" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="ic-left" x1="128" y1="36" x2="48" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3978F6" />
+      <stop offset="52%" stop-color="#5E6CF8" />
+      <stop offset="100%" stop-color="#8B5CF6" />
+    </linearGradient>
+    <linearGradient id="ic-right" x1="128" y1="36" x2="208" y2="216" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22D3EE" />
+      <stop offset="52%" stop-color="#19BFA5" />
+      <stop offset="100%" stop-color="#10B981" />
+    </linearGradient>
+    <linearGradient id="ic-orbit" x1="34" y1="182" x2="222" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="28%" stop-color="#3978F6" />
+      <stop offset="62%" stop-color="#22D3EE" />
+      <stop offset="100%" stop-color="#19BFA5" />
+    </linearGradient>
+    <linearGradient id="ic-gold" x1="128" y1="88" x2="128" y2="190" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A" />
+      <stop offset="40%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded square futuristic app icon container -->
+  <rect width="256" height="256" rx="56" fill="#0B1430" />
+  <rect width="256" height="256" rx="56" fill="url(#ic-bg-glow-1)" />
+  <rect width="256" height="256" rx="56" fill="url(#ic-bg-glow-2)" />
+  <rect x="3" y="3" width="250" height="250" rx="53" stroke="url(#ic-border)" stroke-width="5" />
+
+  <!-- Centered ALPHANOVA AI Prism Emblem -->
+  <g transform="translate(18, 18) scale(0.86)">
+    <path d="M170 96 C206 86 226 92 222 110 C219 124 202 140 176 155" stroke="url(#ic-orbit)" stroke-width="11" stroke-linecap="round" opacity="0.9" />
+    <path d="M112 38 L128 38 L78 214 L42 214 Z" fill="url(#ic-left)" />
+    <path d="M128 38 L128 76 L92 214 L78 214 Z" fill="#FFFFFF" opacity="0.92" />
+    <path d="M128 38 L144 38 L214 214 L178 214 Z" fill="url(#ic-right)" />
+    <path d="M128 38 L128 76 L164 214 L178 214 Z" fill="#FFFFFF" opacity="0.92" />
+    <path d="M108 38 L148 38 L128 70 Z" fill="#22D3EE" />
+    <path d="M84 128 C44 148 26 168 35 184 C46 202 98 192 162 162 C194 146 218 128 222 110" stroke="url(#ic-orbit)" stroke-width="11" stroke-linecap="round" stroke-dasharray="235 45" stroke-dashoffset="-14" />
+    <path d="M128 88 L136.5 130.5 L178 139 L136.5 147.5 L128 190 L119.5 147.5 L78 139 L119.5 130.5 Z" fill="url(#ic-gold)" />
+    <path d="M128 110 L132.5 134.5 L156 139 L132.5 143.5 L128 168 L123.5 143.5 L100 139 L123.5 134.5 Z" fill="#FFFFFF" />
+  </g>
+</svg>

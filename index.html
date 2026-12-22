@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>ALPHANOVA AI — Free Bilingual AI Chat, Voice &amp; Studio</title>
+    <meta
+      name="description"
+      content="Free worldwide AI assistant in English and Swahili. Chat, talk live by voice, create music and vector graphics, and edit photos free across Africa, US, Europe &amp; Asia."
+    />
+    <meta
+      name="keywords"
+      content="ALPHANOVA AI, free AI assistant, bilingual AI, Swahili AI, English AI, live voice AI, free music studio, free graphic studio, PWA, Africa, USA, Europe, Asia"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Alfan Mudi — ALPHANOVA AI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ALPHANOVA AI" />
+    <meta property="og:title" content="ALPHANOVA AI — Free Bilingual AI Chat, Voice &amp; Studio" />
+    <meta
+      property="og:description"
+      content="Free to install &amp; use worldwide across Africa, USA, Europe &amp; Asia. Bilingual chat, live voice, free music &amp; graphic studio, and 3 free photo edits daily."
+    />
+    <meta property="og:image" content="/screenshot-desktop.jpg" />
+    <meta property="og:image:alt" content="ALPHANOVA AI workspace in English and Kiswahili" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="sw_TZ" />
+    <meta property="og:locale:alternate" content="sw_KE" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="ALPHANOVA AI — Free Bilingual AI Chat, Voice &amp; Studio" />
+    <meta
+      name="twitter:description"
+      content="Free AI assistant in English and Swahili with live voice, music studio, graphic studio, and 3 free photo edits daily."
+    />
+    <meta name="twitter:image" content="/screenshot-desktop.jpg" />
+    <meta name="theme-color" content="#071024" />
+    <meta name="application-name" content="ALPHANOVA AI" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="ALPHANOVA" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ALPHANOVA AI",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "All",
+        "description": "Free bilingual English and Swahili AI assistant featuring chat, live voice, free music studio, free graphic studio, and 3 free daily photo edits.",
+        "inLanguage": ["en", "sw"],
+        "isAccessibleForFree": true,
+        "areaServed": [
+          "Worldwide",
+          "Africa",
+          "United States",
+          "Europe",
+          "Asia"
+        ],
+        "creator": {
+          "@type": "Person",
+          "name": "Alfan Mudi"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      try {
+        var raw = localStorage.getItem('alphanova_ai_prefs_v1');
+        var p = raw ? JSON.parse(raw) : null;
+        var mode = (p && p.themeMode) || 'dark';
+        var eff =
+          mode === 'system'
+            ? window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : mode;
+        document.documentElement.classList.add(eff);
+        document.documentElement.dataset.theme = (p && p.colorTheme) || 'alphanova';
+        document.documentElement.dataset.fontScale = (p && p.fontScale) || 'md';
+        if (p && p.highContrast) document.documentElement.classList.add('high-contrast');
+        if (p && p.reducedMotion) document.documentElement.classList.add('reduced-motion');
+      } catch (e) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </head>
+  <body class="an-canvas antialiased selection:bg-sky-400/30">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+

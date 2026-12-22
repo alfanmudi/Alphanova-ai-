@@ -1,0 +1,338 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Default deny all unmatched paths
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Global Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null &&
+        request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isFounder() {
+      return isVerified() && (
+        ('email' in request.auth.token &&
+          request.auth.token.email is string &&
+          request.auth.token.email.lower() == 'alfanmudi02@gmail.com') ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // --- Entity Validation Blueprints ---
+    function isValidUserAccount(data) {
+      return data.keys().hasAll([
+        'uid',
+        'email',
+        'fullName',
+        'role',
+        'status',
+        'preferredLanguage',
+        'conversationCount',
+        'createdAt',
+        'lastActiveAt'
+      ]) &&
+      data.keys().hasOnly([
+        'uid',
+        'email',
+        'fullName',
+        'role',
+        'status',
+        'preferredLanguage',
+        'conversationCount',
+        'createdAt',
+        'lastActiveAt'
+      ]) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+      data.role in ['user', 'founder'] &&
+      data.status in ['active', 'suspended'] &&
+      data.preferredLanguage in ['en', 'sw'] &&
+      data.conversationCount is int && data.conversationCount >= 0 &&
+      data.createdAt is timestamp &&
+      data.lastActiveAt is timestamp;
+    }
+
+    function isValidConversation(data) {
+      return data.keys().hasAll([
+        'id',
+        'userId',
+        'title',
+        'language',
+        'messageCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'userId',
+        'title',
+        'language',
+        'messageCount',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.userId) &&
+      data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+      data.language in ['en', 'sw'] &&
+      data.messageCount is int && data.messageCount >= 0 &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAiEvent(data) {
+      return data.keys().hasAll([
+        'id',
+        'userId',
+        'conversationId',
+        'language',
+        'model',
+        'status',
+        'latencyMs',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'userId',
+        'conversationId',
+        'language',
+        'model',
+        'status',
+        'latencyMs',
+        'errorMessage',
+        'createdAt'
+      ]) &&
+      isValidId(data.id) &&
+      isValidId(data.userId) &&
+      isValidId(data.conversationId) &&
+      data.language in ['en', 'sw'] &&
+      data.model is string && data.model.size() >= 2 && data.model.size() <= 80 &&
+      data.status in ['success', 'error', 'aborted'] &&
+      data.latencyMs is int && data.latencyMs >= 0 &&
+      (!('errorMessage' in data) || (data.errorMessage is string && data.errorMessage.size() <= 400)) &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidSecurityEvent(data) {
+      return data.keys().hasAll([
+        'id',
+        'eventType',
+        'actorEmail',
+        'detail',
+        'createdAt'
+      ]) &&
+      data.keys().hasOnly([
+        'id',
+        'eventType',
+        'actorEmail',
+        'detail',
+        'createdAt'
+      ]) &&
+      isValidId(data.id) &&
+      data.eventType is string && data.eventType.size() >= 2 && data.eventType.size() <= 80 &&
+      data.actorEmail is string && data.actorEmail.size() >= 3 && data.actorEmail.size() <= 200 &&
+      data.detail is string && data.detail.size() <= 400 &&
+      data.createdAt is timestamp;
+    }
+
+    function isValidSystemSettings(data) {
+      return data.keys().hasAll([
+        'maintenanceMode',
+        'allowRegistrations',
+        'defaultLanguage',
+        'aiModel',
+        'maxHistoryTurns',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'maintenanceMode',
+        'allowRegistrations',
+        'defaultLanguage',
+        'aiModel',
+        'maxHistoryTurns',
+        'updatedByUid',
+        'updatedAt'
+      ]) &&
+      data.maintenanceMode is bool &&
+      data.allowRegistrations is bool &&
+      data.defaultLanguage in ['en', 'sw'] &&
+      data.aiModel in ['gemini-3.5-flash-lite', 'gemini-4-hydrogen'] &&
+      data.maxHistoryTurns is int && data.maxHistoryTurns >= 4 && data.maxHistoryTurns <= 32 &&
+      isValidId(data.updatedByUid) &&
+      data.updatedAt is timestamp;
+    }
+
+    function isValidAdminMarker(data) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt']) &&
+      data.keys().hasOnly(['uid', 'email', 'createdAt']) &&
+      isValidId(data.uid) &&
+      data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+      data.createdAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // 1. Registered Users (Strict PII Isolation, UID Document ID)
+    match /users/{userId} {
+      allow get: if isSignedIn() && isValidId(userId) && (isOwner(userId) || isFounder());
+      allow list: if isFounder();
+
+      allow create: if isSignedIn() &&
+        isValidId(userId) &&
+        userId != 'setupTest' &&
+        isOwner(userId) &&
+        isValidUserAccount(incoming()) &&
+        incoming().uid == request.auth.uid &&
+        incoming().status == 'active' &&
+        (incoming().role == 'user' || (incoming().role == 'founder' && isFounder())) &&
+        incoming().createdAt == request.time &&
+        incoming().lastActiveAt == request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(userId) &&
+        userId != 'setupTest' &&
+        isValidUserAccount(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().email == existing().email &&
+        (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt) &&
+        incoming().role == existing().role && (
+          // Tier 1: Founder moderating ordinary user account status
+          (isFounder() &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['status', 'lastActiveAt']) &&
+            incoming().lastActiveAt == existing().lastActiveAt) ||
+          // Tier 2: Owner updating own non-privileged profile & activity (blocked if suspended)
+          (isOwner(userId) &&
+            existing().status == 'active' &&
+            incoming().status == existing().status &&
+            incoming().lastActiveAt == request.time &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'fullName',
+              'preferredLanguage',
+              'conversationCount',
+              'lastActiveAt'
+            ]))
+        );
+
+      allow delete: if false;
+    }
+
+    // 2. Conversations
+    match /conversations/{conversationId} {
+      allow get: if isSignedIn() && isValidId(conversationId) && (existing().userId == request.auth.uid || isFounder());
+      allow list: if isFounder() || (isSignedIn() && existing().userId == request.auth.uid);
+
+      allow create: if isSignedIn() &&
+        isValidId(conversationId) &&
+        isValidConversation(incoming()) &&
+        incoming().id == conversationId &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn() &&
+        isValidId(conversationId) &&
+        isValidConversation(incoming()) &&
+        existing().userId == request.auth.uid &&
+        incoming().id == existing().id &&
+        incoming().userId == existing().userId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'language',
+          'messageCount',
+          'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn() && isValidId(conversationId) && (existing().userId == request.auth.uid || isFounder());
+    }
+
+    // 3. AI Usage Events (Immutable telemetry)
+    match /aiEvents/{eventId} {
+      allow get: if isFounder() && isValidId(eventId);
+      allow list: if isFounder();
+
+      allow create: if isSignedIn() &&
+        isValidId(eventId) &&
+        isValidAiEvent(incoming()) &&
+        incoming().id == eventId &&
+        incoming().userId == request.auth.uid &&
+        incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // 4. Security Audit Events (Founder-only immutable log)
+    match /securityEvents/{eventId} {
+      allow get: if isFounder() && isValidId(eventId);
+      allow list: if isFounder();
+
+      allow create: if isFounder() &&
+        isValidId(eventId) &&
+        isValidSecurityEvent(incoming()) &&
+        incoming().id == eventId &&
+        incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // 5. System Settings (Global configuration without PII)
+    match /systemSettings/{settingId} {
+      allow get: if isSignedIn() && isValidId(settingId);
+      allow list: if isFounder();
+
+      allow create, update: if isFounder() &&
+        isValidId(settingId) &&
+        isValidSystemSettings(incoming()) &&
+        incoming().updatedByUid == request.auth.uid &&
+        incoming().updatedAt == request.time;
+
+      allow delete: if false;
+    }
+
+    // 6. Admins Registry
+    match /admins/{adminUid} {
+      allow get: if isVerified() && isValidId(adminUid) && (isOwner(adminUid) || isFounder());
+      allow list: if isFounder();
+
+      allow create: if isFounder() &&
+        isValidId(adminUid) &&
+        isValidAdminMarker(incoming()) &&
+        incoming().uid == adminUid &&
+        incoming().createdAt == request.time;
+
+      allow update, delete: if false;
+    }
+
+    // 7. Connectivity Probe Document
+    match /test/{docId} {
+      allow get: if isSignedIn() && docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+  }
+}

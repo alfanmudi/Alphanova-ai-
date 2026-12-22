@@ -1,0 +1,315 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated ALPHANOVA AI user account stored in Firestore with strict owner/founder access.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address of the registered user.",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display name of the user.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "founder"],
+          "description": "Account role; ordinary users are strictly locked to 'user'."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"],
+          "description": "Account access status managed by the founder."
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["en", "sw"],
+          "description": "Preferred UI and AI response language."
+        },
+        "conversationCount": {
+          "type": "integer",
+          "description": "Total conversations initiated by this user."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the account was first registered."
+        },
+        "lastActiveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest user activity."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "fullName",
+        "role",
+        "status",
+        "preferredLanguage",
+        "conversationCount",
+        "createdAt",
+        "lastActiveAt"
+      ]
+    },
+    "ConversationSummary": {
+      "title": "ConversationSummary",
+      "description": "Summary metadata for a user conversation tracked for Founder analytics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "sw"]
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "title",
+        "language",
+        "messageCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AiUsageEvent": {
+      "title": "AiUsageEvent",
+      "description": "Immutable AI request telemetry record for Founder analytics.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "conversationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["en", "sw"]
+        },
+        "model": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "enum": ["success", "error", "aborted"]
+        },
+        "latencyMs": {
+          "type": "integer"
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "conversationId",
+        "language",
+        "model",
+        "status",
+        "latencyMs",
+        "createdAt"
+      ]
+    },
+    "SecurityAuditEvent": {
+      "title": "SecurityAuditEvent",
+      "description": "Immutable security and administrative action log visible only to the founder.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "actorEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "detail": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "eventType", "actorEmail", "detail", "createdAt"]
+    },
+    "SystemSettings": {
+      "title": "SystemSettings",
+      "description": "Global application settings managed by the verified founder.",
+      "type": "object",
+      "properties": {
+        "maintenanceMode": {
+          "type": "boolean"
+        },
+        "allowRegistrations": {
+          "type": "boolean"
+        },
+        "defaultLanguage": {
+          "type": "string",
+          "enum": ["en", "sw"]
+        },
+        "aiModel": {
+          "type": "string",
+          "enum": ["gemini-3.5-flash-lite", "gemini-4-hydrogen"]
+        },
+        "maxHistoryTurns": {
+          "type": "integer"
+        },
+        "updatedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "maintenanceMode",
+        "allowRegistrations",
+        "defaultLanguage",
+        "aiModel",
+        "maxHistoryTurns",
+        "updatedByUid",
+        "updatedAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Founder/Admin UID record used for RBAC checks in Firestore rules.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserAccount"
+      },
+      "description": "Registered user accounts. Strictly readable by the owner or verified founder; listable only by the verified founder."
+    },
+    "/conversations/{conversationId}": {
+      "schema": {
+        "$ref": "#/entities/ConversationSummary"
+      },
+      "description": "Per-user AI conversation summaries owned by userId and auditable by the founder."
+    },
+    "/aiEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/AiUsageEvent"
+      },
+      "description": "Immutable AI usage telemetry written by the authenticated caller and readable only by the verified founder."
+    },
+    "/securityEvents/{eventId}": {
+      "schema": {
+        "$ref": "#/entities/SecurityAuditEvent"
+      },
+      "description": "Immutable security/admin log readable and writable only by the verified founder."
+    },
+    "/systemSettings/{settingId}": {
+      "schema": {
+        "$ref": "#/entities/SystemSettings"
+      },
+      "description": "Global system configuration readable by signed-in users and writable only by the verified founder."
+    },
+    "/admins/{adminUid}": {
+      "schema": {
+        "$ref": "#/entities/AdminMarker"
+      },
+      "description": "Verified founder admin registry."
+    }
+  }
+}
